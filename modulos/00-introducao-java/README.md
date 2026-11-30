@@ -85,3 +85,18 @@
 - **Atributos:** São as variáveis dentro da classe (as características do objeto). Ex: `String nome; double preco;`
 - **Objeto:** É a "materialização" da classe (a coisa de verdade). Criamos com a palavra `new`. Ex: `var item1 = new ItemCardapio();`
 - **Notação de Ponto (`.`):** Usamos para acessar ou alterar os dados do objeto. Ex: `item1.nome = "Refresco";`
+
+## Aula 6: Métodos e Construtores
+
+**Métodos:**
+- São os "comportamentos" da classe. Em vez de fazer cálculos no `main`, a própria classe deve saber fazer isso.
+- Ex: `double calculaPorcentagemDesconto()`. A classe usa seus próprios atributos para calcular.
+
+**Construtores:**
+- É um método especial que tem o **mesmo nome da classe** e **não tem tipo de retorno** (nem `void`).
+- Serve para inicializar os atributos no momento em que o objeto é criado (com o `new`), garantindo que ele não nasça "vazio".
+- Ex: `ItemCardapio(long id, String nome...) { ... }`
+
+**A Palavra-chave `this`:**
+- Usada para diferenciar o **atributo da classe** do **parâmetro do método** quando eles têm o mesmo nome.
+- Ex: `this.id = id;` (o `this.id` é o atributo, o `id` sozinho é o parâmetro).
