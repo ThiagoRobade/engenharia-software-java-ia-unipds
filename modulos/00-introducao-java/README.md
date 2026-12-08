@@ -100,3 +100,21 @@
 **A Palavra-chave `this`:**
 - Usada para diferenciar o **atributo da classe** do **parâmetro do método** quando eles têm o mesmo nome.
 - Ex: `this.id = id;` (o `this.id` é o atributo, o `id` sozinho é o parâmetro).
+
+## Aula 7: Arrays de Objetos, Composição e Enums
+
+**Arrays de Objetos:**
+- Podemos criar arrays que armazenam objetos inteiros: `ItemCardapio[] itens = new ItemCardapio[7];`
+- Permite iterar e manipular vários objetos de uma vez.
+
+**Composição:**
+- É quando uma classe "é composta" por outra. Ex: A classe `Cardapio` contém um array de `ItemCardapio`.
+- Tira a responsabilidade do `main` e passa a lógica (buscar, somar, filtrar) para a classe `Cardapio`.
+
+**Enums (Enumerados):**
+- Substituem os "números mágicos" (1, 2, 3) por nomes legíveis, evitando erros.
+- Ex: `enum CategoriaCardapio { ENTRADA, PRATOS_PRINCIPAIS, SOBREMESAS, BEBIDAS }`
+
+**Lendo Dados do Usuário:**
+- `IO.readln("Digite um id: ")` lê o que o usuário digita.
+- Como vem texto (String), convertemos para número com `Long.parseLong()`.
