@@ -1,6 +1,5 @@
-/**
- * Exercício da Aula 5: Cria e manipula objetos da classe Produto.
- */
+import testes.Produto;
+
 void main() {
     // --- PRODUTO 1 ---
     Produto p1 = new Produto();
@@ -16,7 +15,6 @@ void main() {
     p2.quantidadeEmEstoque = 30;
     p2.codigoDeBarras = "987654321";
 
-    // Imprimindo os dados organizadamente
     IO.println("--- PRODUTO 1 ---");
     IO.println("Nome: " + p1.nome + " | Preço: R$ " + p1.preco + " | Estoque: " + p1.quantidadeEmEstoque);
 

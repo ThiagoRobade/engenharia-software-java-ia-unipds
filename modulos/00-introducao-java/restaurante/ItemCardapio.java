@@ -1,9 +1,7 @@
 package restaurante;
 
-// Classe
 public class ItemCardapio {
 
-    // Atributos
     public long id;
     public String nome;
     public String descricao;
@@ -12,7 +10,6 @@ public class ItemCardapio {
     public double precoComDesconto;
     CategoriaCardapio categoria;
 
-    // Construtor
     ItemCardapio(long id, String nome, String descricao, double preco, CategoriaCardapio categoria) {
         this.id = id;
         this.nome = nome;
@@ -21,7 +18,6 @@ public class ItemCardapio {
         this.categoria = categoria;
     }
 
-    // Métodos
     public double calculaPorcentagemDesconto() {
         return (preco - precoComDesconto) / preco * 100;
     }
@@ -35,4 +31,13 @@ public class ItemCardapio {
         this.precoComDesconto = precoComDesconto;
     }
 
+    public double calculaImposto() {
+        double imposto;
+        if (emPromocao) {
+            imposto = precoComDesconto * 0.1;
+        } else {
+            imposto = preco * 0.1;
+        }
+        return imposto;
+    }
 }

@@ -1,6 +1,8 @@
+package testes;
+
 public class Produto {
-        String nome;
-        double preco;
-        int quantidadeEmEstoque;
-        String codigoDeBarras;
+        public String nome;
+        public double preco;
+        public int quantidadeEmEstoque;
+        public String codigoDeBarras;
 }

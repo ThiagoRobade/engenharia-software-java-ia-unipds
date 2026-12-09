@@ -3,7 +3,6 @@ import restaurante.ItemCardapio;
 
 void main() {
 
-    // Array de Objetos
     Cardapio cardapio = new Cardapio();
 
     String linha = IO.readln("Digite um id de um item de cardápio: ");
@@ -28,6 +27,7 @@ void main() {
         IO.println("Item não está em promoção");
     }
     IO.println("Categoria: " + itemSelecionado.obtemNomeCategoria());
+    IO.println("Imposto: " + itemSelecionado.calculaImposto());
 
     IO.println("-------");
 
@@ -51,7 +51,6 @@ void main() {
 
     IO.println("-------");
 
-    // Imprimir todos os precos menores ou iguais ao limite
     for (ItemCardapio item : cardapio.itens) {
         if (item.preco <= precoLimite) {
             IO.println("Preço menor que " + precoLimite + ": " + item.preco);
