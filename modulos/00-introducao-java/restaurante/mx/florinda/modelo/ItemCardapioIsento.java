@@ -1,4 +1,4 @@
-package restaurante;
+package restaurante.mx.florinda.modelo;
 
 public class ItemCardapioIsento extends ItemCardapio{
 
@@ -6,7 +6,8 @@ public class ItemCardapioIsento extends ItemCardapio{
         super(id, nome, descricao, preco, categoria);
     }
 
-    double calcularImposto() {
+    @Override
+    public double getImposto() {
         return 0.0;
     }
 }
