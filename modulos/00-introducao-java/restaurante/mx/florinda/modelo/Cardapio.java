@@ -1,5 +1,7 @@
 package restaurante.mx.florinda.modelo;
 
+import restaurante.mx.florinda.modelo.isento.ItemCardapioIsento;
+
 public class Cardapio {
 
     private ItemCardapio[] itens;

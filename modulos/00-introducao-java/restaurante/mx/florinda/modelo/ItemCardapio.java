@@ -11,7 +11,7 @@ public class ItemCardapio {
     private CategoriaCardapio categoria;
 
     // --- CONSTRUCTOR ---
-    ItemCardapio(long id, String nome, String descricao, double preco, CategoriaCardapio categoria) {
+    public ItemCardapio(long id, String nome, String descricao, double preco, CategoriaCardapio categoria) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
@@ -24,7 +24,7 @@ public class ItemCardapio {
         return (preco - precoComDesconto) / preco * 100;
     }
 
-    void setPromocao(double precoComDesconto) {
+    public void setPromocao(double precoComDesconto) {
         emPromocao = true;
         this.precoComDesconto = precoComDesconto;
     }
