@@ -2,14 +2,15 @@ package empresa.rh;
 
 import empresa.funcionario.Funcionario;
 
+/** Funcionário especializado que recebe bônus calculado sobre o salário. */
 public class Gerente extends Funcionario {
 
     public Gerente(double salario) {
-        // Chamando o construtor protected da classe mãe
+        // A chamada a super inicializa a parte herdada de Funcionario.
         super(salario);
     }
 
-    // Método para calcular o bônus de 15%
+    /** Calcula o bônus do gerente, correspondente a 15% do salário. */
     public double calculaBonus() {
         return this.salario * 0.15;
     }

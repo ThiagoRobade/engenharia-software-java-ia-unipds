@@ -8,7 +8,7 @@ public class TesteStringBuilder {
         IO.println("Maiúsculas: " + nome.toUpperCase()); // Cria novo objeto
         IO.println("Original depois: " + nome); // Continua igual! A String é imutável.
 
-        // --- 2. PERFORMANCE: String vs StringBuilder ---
+        // --- 2. DESEMPENHO: String e StringBuilder ---
         IO.println("\n--- Teste de Performance (100.000 iterações) ---");
 
         // Teste com String (+)

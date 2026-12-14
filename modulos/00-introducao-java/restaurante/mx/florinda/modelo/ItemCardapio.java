@@ -1,5 +1,6 @@
 package restaurante.mx.florinda.modelo;
 
+/** Representa um item e suas regras de preço, promoção e imposto. */
 public class ItemCardapio {
 
     private long id;
@@ -10,7 +11,6 @@ public class ItemCardapio {
     private double precoComDesconto;
     private CategoriaCardapio categoria;
 
-    // --- CONSTRUCTOR ---
     public ItemCardapio(long id, String nome, String descricao, double preco, CategoriaCardapio categoria) {
         this.id = id;
         this.nome = nome;
@@ -19,7 +19,7 @@ public class ItemCardapio {
         this.categoria = categoria;
     }
 
-    // --- BUSINESS METHODS ---
+    /** Calcula o percentual de desconto em relação ao preço original. */
     public double getPorcentagemDesconto() {
         return (preco - precoComDesconto) / preco * 100;
     }
@@ -31,6 +31,7 @@ public class ItemCardapio {
 
     public double getImposto() {
         double imposto;
+        // A regra do exemplo calcula 10% sobre o preço efetivamente cobrado.
         if (emPromocao) {
             imposto = precoComDesconto * 0.1;
         } else {
@@ -39,7 +40,6 @@ public class ItemCardapio {
         return imposto;
     }
 
-    // --- GETTERS AND SETTERS ---
     public long getId() {
         return id;
     }

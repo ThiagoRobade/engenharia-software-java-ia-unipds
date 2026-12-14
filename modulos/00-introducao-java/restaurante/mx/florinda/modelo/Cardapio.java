@@ -2,11 +2,11 @@ package restaurante.mx.florinda.modelo;
 
 import restaurante.mx.florinda.modelo.isento.ItemCardapioIsento;
 
+/** Mantém os itens do cardápio e oferece consultas simples sobre eles. */
 public class Cardapio {
 
-    private ItemCardapio[] itens;
+    private final ItemCardapio[] itens;
 
-    // --- CONSTRUCTOR ---
     public Cardapio() {
         ItemCardapio item1 = new ItemCardapio(1L, "Refresco do Chaves",
                 "Suco de limão que parece de tamarindo e tem gosto de groselha.", 2.99, CategoriaCardapio.BEBIDAS);
@@ -44,7 +44,6 @@ public class Cardapio {
         itens[6] = item7;
     }
 
-    // --- BUSINESS METHODS ---
     public double getSomaDosPrecos() {
         double totalDePrecos = 0.0;
         for (ItemCardapio item : itens) {
@@ -75,6 +74,7 @@ public class Cardapio {
     }
 
     public ItemCardapio getItemPorId(long idSelecionado) {
+        // Neste exemplo, os IDs começam em 1 e correspondem à posição do item + 1.
         return itens[(int) idSelecionado - 1];
     }
 

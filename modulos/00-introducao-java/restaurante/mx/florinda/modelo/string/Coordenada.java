@@ -11,10 +11,15 @@ public class Coordenada {
     }
 
     // Apenas getters, sem setters! (Isso garante a imutabilidade)
-    public double getX() { return x; }
-    public double getY() { return y; }
+    public double getX() {
+        return x;
+    }
 
-    // Método para calcular a distância euclidiana
+    public double getY() {
+        return y;
+    }
+
+    /** Calcula a distância euclidiana entre esta coordenada e outra. */
     public double distancia(Coordenada outra) {
         double dx = this.x - outra.x;
         double dy = this.y - outra.y;

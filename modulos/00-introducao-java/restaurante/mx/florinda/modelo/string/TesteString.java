@@ -28,6 +28,7 @@ public class TesteString {
 
         IO.println("\n--- A Diferença Crucial ---");
 
+        // == compara referências; equals() compara o conteúdo das Strings.
         IO.println("Literais com ==: " + (nomeItem1 == "Refresco do Chaves"));
 
         String nomeDigitado = IO.readln("Digite 'Refresco do Chaves': ");
