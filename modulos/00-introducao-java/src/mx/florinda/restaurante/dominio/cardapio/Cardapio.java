@@ -1,47 +1,77 @@
-package mx.florinda.restaurante.dominio.cardapio;
+package src.mx.florinda.restaurante.dominio.cardapio;
 
-import mx.florinda.restaurante.dominio.cardapio.isencao.ItemCardapioIsento;
+import src.mx.florinda.restaurante.dominio.cardapio.CategoriaCardapio;
+import src.mx.florinda.restaurante.dominio.cardapio.ItemCardapio;
+import src.mx.florinda.restaurante.dominio.cardapio.isencao.ItemCardapioIsento;
 
-/** Mantém os itens do cardápio e oferece consultas simples sobre eles. */
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/**
+ * Mantém os itens do cardápio e oferece consultas simples sobre eles.
+ */
 public class Cardapio {
 
     private final ItemCardapio[] itens;
 
-    public Cardapio() {
-        ItemCardapio item1 = new ItemCardapio(1L, "Refresco do Chaves",
-                "Suco de limão que parece de tamarindo e tem gosto de groselha.", 2.99, CategoriaCardapio.BEBIDAS);
+    //--- Construtor agora recebe parâmetros e lança exceção
+    public Cardapio(String nomeArquivo) throws IOException {
 
-        ItemCardapio item2 = new ItemCardapio(2L, "Sanduíche de Presunto do Chaves",
-                "Sanduíche de presunto simples, mas feito com muito amor.", 3.50, CategoriaCardapio.PRATOS_PRINCIPAIS);
-        item2.setPromocao(2.99);
+        // Cria um objeto Path para representar o caminho do arquivo
+        Path arquivo = Path.of(nomeArquivo);
 
-        ItemCardapio item3 = new ItemCardapio(3L, "Torta de Frango da Dona Florinda",
-                "Torta de frango com recheio cremoso e massa crocante.", 12.99, CategoriaCardapio.PRATOS_PRINCIPAIS);
-        item3.setPromocao(10.99);
+        // Lê o conteúdo do arquivo como uma única String
+        String conteudoArquivo = Files.readString(arquivo);
 
-        ItemCardapioIsento item4 = new ItemCardapioIsento(4L, "Pipoca do Quico",
-                "Balde de pipoca preparado com carinho pelo Quico.", 4.99, CategoriaCardapio.PRATOS_PRINCIPAIS);
-        item4.setPromocao(3.99);
+        // Divide o conteúdo do arquivo em um array de linhas, usando a quebra de linha como delimitador
+        String[] linhasArquivo = conteudoArquivo.split("\n");
 
-        ItemCardapio item5 = new ItemCardapio(5L, "Água de Jamaica",
-                "Água aromatizada com hibisco e toque de açúcar.", 2.5, CategoriaCardapio.PRATOS_PRINCIPAIS);
-        item5.setPromocao(2.0);
+        // Inicializa o array de itens com o tamanho correto
+        itens = new ItemCardapio[linhasArquivo.length];
 
-        ItemCardapioIsento item6 = new ItemCardapioIsento(6L, "Churros do Chaves",
-                "Churros recheados com doce de leite, clássicos e irresistíveis.", 4.99, CategoriaCardapio.SOBREMESAS);
-        item6.setPromocao(3.99);
 
-        ItemCardapioIsento item7 = new ItemCardapioIsento(7L, "Tacos de Carnitas",
-                "Tacos recheados com carne tenra", 25.9, CategoriaCardapio.PRATOS_PRINCIPAIS);
+        for (int i = 0; i < linhasArquivo.length; i++) {
+            String linha = linhasArquivo[i];
 
-        itens = new ItemCardapio[7];
-        itens[0] = item1;
-        itens[1] = item2;
-        itens[2] = item3;
-        itens[3] = item4;
-        itens[4] = item5;
-        itens[5] = item6;
-        itens[6] = item7;
+            // Trata a linha do arquivo se for um arquivo CSV
+            if (nomeArquivo.endsWith(".csv")) {
+
+                // Divide a linha do arquivo CSV em partes usando o ponto e vírgula como delimitador
+                String[] partes = linha.split(";");
+
+                // Atribui os valores das partes do arquivo CSV aos campos do objeto ItemCardapio
+                long id = Long.parseLong(partes[0]);
+                String nome = partes[1];
+                String descricao = partes[2];
+                double preco = Double.parseDouble(partes[3]);
+                CategoriaCardapio categoria = CategoriaCardapio.valueOf(partes[4]);
+
+                // Inicializa o objeto conforme o imposto
+                ItemCardapio item;
+                boolean impostoIsento = Boolean.parseBoolean(partes[7]);
+                if (impostoIsento) {
+                    item = new ItemCardapioIsento(id, nome, descricao, preco, categoria);
+                } else {
+                    item = new ItemCardapio(id, nome, descricao, preco, categoria);
+                }
+
+                // Verifica se o item está em promoção
+                boolean emPromocao = Boolean.parseBoolean(partes[5]);
+                if (emPromocao) {
+                    double precoDesconto = Double.parseDouble(partes[6]);
+                    item.setPromocao(precoDesconto);
+                }
+
+                // Adiciona o item ao array de itens
+                itens[i] = item;
+
+            } else if (nomeArquivo.endsWith(".json")) {
+                // Processa a linha do arquivo JSON
+            } else {
+                IO.println("Arquivo com extensão inválida: " + nomeArquivo);
+            }
+        }
     }
 
     public double getSomaDosPrecos() {

@@ -1,12 +1,18 @@
 package src.mx.florinda.restaurante.apresentacao.cli;
 
-import mx.florinda.restaurante.dominio.cardapio.Cardapio;
-import mx.florinda.restaurante.dominio.cardapio.ItemCardapio;
+
+import src.mx.florinda.restaurante.dominio.cardapio.Cardapio;
+import src.mx.florinda.restaurante.dominio.cardapio.ItemCardapio;
+
+import java.io.IOException;
 
 public class SistemaRestaurante {
-    public static void main(String[] args) {
+    void main(String[] args) throws IOException {
 
-        Cardapio cardapio = new Cardapio();
+        String caminho = "/home/thiago/IdeaProjects/Java Elite/modulos/00-introducao-java/src/mx/florinda/restaurante/recursos/cardapio/";
+        String nomeArquivo = IO.readln("Digite o nome do arquivo de itens de cardápio ");
+
+        Cardapio cardapio = new Cardapio(caminho + nomeArquivo);
 
         String linha = IO.readln("Digite um id de um item de cardápio: ");
         long idSelecionado = Long.parseLong(linha);

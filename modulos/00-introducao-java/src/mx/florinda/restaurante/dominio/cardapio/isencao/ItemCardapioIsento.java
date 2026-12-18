@@ -1,7 +1,7 @@
-package mx.florinda.restaurante.dominio.cardapio.isencao;
+package src.mx.florinda.restaurante.dominio.cardapio.isencao;
 
-import mx.florinda.restaurante.dominio.cardapio.CategoriaCardapio;
-import mx.florinda.restaurante.dominio.cardapio.ItemCardapio;
+import src.mx.florinda.restaurante.dominio.cardapio.CategoriaCardapio;
+import src.mx.florinda.restaurante.dominio.cardapio.ItemCardapio;
 
 /** Item de cardápio cuja regra de negócio isenta o imposto. */
 public class ItemCardapioIsento extends ItemCardapio {

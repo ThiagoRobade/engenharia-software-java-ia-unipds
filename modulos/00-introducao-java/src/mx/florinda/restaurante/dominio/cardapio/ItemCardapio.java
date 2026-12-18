@@ -1,4 +1,6 @@
-package mx.florinda.restaurante.dominio.cardapio;
+package src.mx.florinda.restaurante.dominio.cardapio;
+
+import src.mx.florinda.restaurante.dominio.cardapio.CategoriaCardapio;
 
 /** Representa um item e suas regras de preço, promoção e imposto. */
 public class ItemCardapio {
